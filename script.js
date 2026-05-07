@@ -33,4 +33,25 @@ document.getElementById("btn-agregar").addEventListener("click", function() {
     document.getElementById("nombre").value = "";
     document.getElementById("telefono").value = "";
     document.getElementById("correo").value = "";
+    // NUEVA LÍNEA: Llamamos a la función para que actualice la vista
+    actualizarLista();
 });
+// Función para dibujar la lista en la pantalla
+function actualizarLista() {
+    let divLista = document.getElementById("lista-contactos");
+    divLista.innerHTML = ""; // Limpiamos la lista antes de volver a dibujarla
+
+    // Recorremos nuestra memoria (el array)
+    for (let i = 0; i < contactos.length; i++) {
+        let contacto = contactos[i];
+        
+        // Creamos la "tarjetita" para cada contacto
+        divLista.innerHTML += `
+            <div class="contacto-item">
+                <strong>${contacto.nombre}</strong><br>
+                📞 ${contacto.telefono} <br>
+                ✉️ ${contacto.correo}
+            </div>
+        `;
+    }
+}
