@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda de Contactos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Mi Agenda de Contactos</h1>
+        
+        <div class="tarjeta">
+            <h2>Nuevo Contacto</h2>
+            <input type="text" id="nombre" placeholder="Nombre completo">
+            <input type="text" id="telefono" placeholder="Número de teléfono">
+            <input type="email" id="correo" placeholder="Correo electrónico">
+            <button id="btn-agregar">Guardar Contacto</button>
+            <p id="mensaje"></p>
+        </div>
+
+        <div class="tarjeta">
+            <h2>Lista de Contactos</h2>
+            <div id="lista-contactos">
+                </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
