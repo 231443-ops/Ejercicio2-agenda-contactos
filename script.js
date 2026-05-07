@@ -36,22 +36,36 @@ document.getElementById("btn-agregar").addEventListener("click", function() {
     // NUEVA LÍNEA: Llamamos a la función para que actualice la vista
     actualizarLista();
 });
-// Función para dibujar la lista en la pantalla
+// Función para dibujar la lista en la pantalla (Actualizada)
 function actualizarLista() {
     let divLista = document.getElementById("lista-contactos");
-    divLista.innerHTML = ""; // Limpiamos la lista antes de volver a dibujarla
+    divLista.innerHTML = "";
 
-    // Recorremos nuestra memoria (el array)
     for (let i = 0; i < contactos.length; i++) {
         let contacto = contactos[i];
         
-        // Creamos la "tarjetita" para cada contacto
+        // Agregamos un botón de eliminar que llama a una nueva función pasándole el índice (i)
         divLista.innerHTML += `
             <div class="contacto-item">
                 <strong>${contacto.nombre}</strong><br>
                 📞 ${contacto.telefono} <br>
-                ✉️ ${contacto.correo}
+                ✉️ ${contacto.correo} <br><br>
+                <button onclick="eliminarContacto(${i})" style="background-color: #e74c3c; width: auto; padding: 5px 10px;">Eliminar</button>
             </div>
         `;
     }
+}
+
+// NUEVA FUNCIÓN: Eliminar contacto
+function eliminarContacto(indice) {
+    // El método splice elimina un elemento del array en la posición indicada
+    contactos.splice(indice, 1);
+    
+    // Volvemos a dibujar la lista para que desaparezca de la pantalla
+    actualizarLista();
+    
+    // Mostramos un mensaje de confirmación
+    let mensaje = document.getElementById("mensaje");
+    mensaje.innerText = "Contacto eliminado.";
+    mensaje.style.color = "#e74c3c";
 }
